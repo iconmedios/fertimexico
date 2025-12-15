@@ -1,0 +1,59 @@
+---
+import { config, inicio, banco } from "@lib/site.ts";
+import LayoutHome from "@layouts/LayoutHome.astro";
+import PasosDonantes from "@components/custom/PasosDonantes.astro";
+
+import Libros from "@components/custom/Libros.astro";
+import Faqs from "@components/custom/Faqs.astro";
+import Donantes from "@components/custom/Donantes.astro";
+import LabSection from "@components/custom/LabSection.astro";
+import Crio from "@components/custom/Crio.astro";
+import SloganJuntos from "@components/custom/SloganJuntos.astro";
+
+const title = config.site.sitename,
+  desc = config.site.description,
+  pageTitle = inicio.title,
+  subTitle = inicio.subtitle,
+  pageDescription = config.site.description;
+
+const extract = pageDescription.replace(/<[^>]+>/g, "").slice(0, 30);
+
+// constantes descriptivas
+const bgFull = "/fertimex/portada.webp",
+  bgMd = "/fertimex/portada-min.webp";
+
+const s2 = {
+  title: banco.title,
+  subtitle: banco.topline,
+  content: banco.description,
+  img: {
+    lg: banco.image[0],
+    md: banco.image[1],
+    th: banco.image[2],
+  },
+};
+
+const seo = {
+  title: pageTitle,
+  description: desc,
+};
+---
+
+<LayoutHome
+  {seo}
+  pagetitle={pageTitle}
+  excerpt={pageDescription}
+  image={bgFull}
+  minimg={bgMd}
+  tagline={subTitle}
+>
+  <PasosDonantes />
+  <SloganJuntos />
+  <Donantes />
+  <LabSection />
+  <Crio />
+  <Faqs />
+  <Libros />
+
+  <!-- <Colors /> -->
+</LayoutHome>

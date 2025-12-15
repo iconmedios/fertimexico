@@ -1,0 +1,47 @@
+---
+import Header from "@components/theme/Header.astro";
+import Footer from "@components/theme/Footer.astro";
+import Head from "@components/theme/Head.astro";
+import SeoHead from "@components/base/SeoHead.astro";
+
+import type { Props as SEOProps } from "@components/base/SeoHead.astro";
+
+export interface Props {
+    seo?: SEOProps;
+    class?: string;
+}
+const { seo, class: className, ...props } = Astro.props;
+
+import "@lib/css/vars.css";
+import "@lib/css/global.css";
+---
+
+<!doctype html>
+<html class="no-js" lang="es" dark-gray>
+    <head>
+        <Head />
+        <SeoHead {...seo} />
+
+        <!-- Google tag (gtag.js) -->
+        <!-- Google Tag Manager -->
+    </head>
+
+    <body class:list={["visible", className]} {...props}>
+        <!-- Google Tag Manager (noscript) -->
+        <noscript
+            ><iframe
+                src="https://www.googletagmanager.com/ns.html?id=GTM-5VKK2NPJ"
+                height="0"
+                width="0"
+                style="display:none;visibility:hidden"></iframe></noscript
+        >
+        <!-- End Google Tag Manager (noscript) -->
+        <Header />
+        <slot />
+        <Footer />
+
+        <!-- <script type="text/javascript" is:inline src="/assets/js/main.js"></script> -->
+        <script src="@lib/js/app.js"></script>
+        <script src="/js/fslightbox.js" is:inline></script>
+    </body>
+</html>

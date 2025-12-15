@@ -1,0 +1,60 @@
+---
+import MainMenu from '@components/theme/Menu.astro';
+import Mobile from './Mobile.astro';
+import Contact from '@components/Contact.astro';
+import Logo from '@components/logos/Logo.astro';
+
+
+---
+<header id="navbar" transition:persist >
+	<div class="container">
+			<Logo class=" text-white" logo1="logo" logo2="logo2 " />
+		<nav class="flex icb gap-4 ">
+			<!-- <div class="fondo-bar"></div>  -->
+			<MainMenu class="navigation" />
+			<Contact class="hidden lg:flex text-white" 
+			classBtn="border-2 border-white  rounded-full hover:bg-brand-500 " 
+			classIco=' hover:bg-brand-500 ' />
+		</nav>
+		<Mobile />
+	</div>	
+</header>
+
+<style is:global>
+	#navbar {
+		/* @apply fixed z-10 flex items-center w-full top-0 left-0 transition-all h-34 backdrop-blur-sm  ; */
+		@apply fixed z-10 flex items-center w-full top-0 left-0 -min-h-38 all300 ;
+	}
+	#navbar .container { 
+		@apply flex items-center justify-between transition-all;
+	}
+
+	/** Altura del logo debe ser la misma que el header */
+	#navbar .logo {
+		@apply all300 h-26 ;
+	}
+
+	#navbar .logo2 {
+		@apply all300 h-0 ;
+	}
+	#navbar.sticky .logo2{
+		@apply h-12  ;
+	}
+	#navbar .navigation{
+       @apply hidden lg:flex text-white gap-4 ;
+    }
+	#navbar .navigation a{
+       @apply text-14px;
+    }
+	#navbar .contact{
+		@apply text-soft-40 ;
+	}
+	#navbar .navicons a:hover{
+		@apply text-soft-40/60 ;
+	}
+	.logo-svg{
+		@apply text-white w-12 border-2 border-white rounded-full p-1 all300  ; 
+	}
+	.sticky .logo-svg {@apply w-10 bg-brand-600 ;}
+</style>
+

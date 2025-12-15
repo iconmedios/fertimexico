@@ -1,0 +1,81 @@
+---
+const { url, title } = Astro.props as {
+  url: string;
+  title: string;
+};
+
+const encodedUrl = encodeURIComponent(url);
+const encodedTitle = encodeURIComponent(title);
+
+const links = [
+  {
+    name: "Facebook",
+    href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+    icon: "mdi:facebook",
+    color: "text-blue-600"
+  },
+  {
+    name: "Twitter",
+    href: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`,
+    icon: "mdi:twitter",
+    color: "text-sky-500"
+  },
+  {
+    name: "LinkedIn",
+    href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
+    icon: "mdi:linkedin",
+    color: "text-blue-700"
+  },
+  {
+    name: "WhatsApp",
+    href: `https://api.whatsapp.com/send?text=${encodedTitle}%20${encodedUrl}`,
+    icon: "mdi:whatsapp",
+    color: "text-green-600"
+  },
+  {
+    name: "Email",
+    href: `mailto:?subject=${encodedTitle}&body=${encodedUrl}`,
+    icon: "mdi:email-outline",
+    color: "text-red-500"
+  },
+];
+---
+
+<div class="flex gap-4 items-center">
+  {links.map(link => (
+    <a
+      href={link.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Compartir en ${link.name}`}
+      class={`text-2xl hover:opacity-75 transition ${link.color}`}
+    >
+      <iconify-icon icon={link.icon}></iconify-icon>
+    </a>
+  ))}
+
+  <!-- Botón imprimir -->
+  <button
+  id="print-page-button"
+  class="text-2xl text-gray-700 hover:opacity-75 transition"
+  aria-label="Imprimir"
+>
+  <iconify-icon icon="mdi:printer"></iconify-icon>
+</button>
+
+<script>
+  // Este script se ejecutará en el navegador (cliente).
+  // Usamos 'astro:page-load' para asegurarnos de que el listener se adjunte
+  // tanto en la carga inicial de la página como en navegaciones posteriores
+  // si usas View Transitions en Astro.
+  document.addEventListener("astro:page-load", () => {
+    const printButton = document.getElementById("print-page-button");
+
+    if (printButton) {
+      printButton.addEventListener("click", () => {
+        window.print();
+      });
+    }
+  });
+</script>
+</div>

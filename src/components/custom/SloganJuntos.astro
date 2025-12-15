@@ -1,0 +1,36 @@
+---
+import { config, inicio, banco } from "@lib/site.ts";
+---
+
+<section class="bg-primary-500 text-white">
+    <div class="container grid lg:flex gap-4 relative z-3">
+        <div class="inline-flex rounded-full border-ferti-500 border-4 p-4">
+            <img
+                class="w-30"
+                src="/fertimex/elements/hands-ferti.svg"
+                alt="familias"
+            />
+        </div>
+
+        <div>
+            <h2 class="text-fs-3xl text-ferti">{banco.topline}</h2>
+            <p class="lg:w-60%">{banco.description[0]}</p>
+        </div>
+    </div>
+</section>
+<section>
+    <div class="container grid lg:grid-cols-2 gap-8">
+        <div>
+            <img src="/fertimex/banco-family.webp" alt="familias" />
+        </div>
+        <div class="grid gap-8">
+            <p>{banco.description[1]}</p>
+            <p>{banco.description[2]}</p>
+            <div class="pt-8">
+                <a class="btn-outline-primary rounded-lg" href="#contacto"
+                    >CONTACTO</a
+                >
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,352 @@
+---
+export interface Props {
+  autoplay?: boolean;
+  autoplayDelay?: number;
+  loop?: boolean;
+  showArrows?: boolean;
+  showDots?: boolean;
+  showCounter?: boolean;
+  slidesPerView?: { mobile: number; tablet: number; desktop: number };
+  spaceBetween?: number;
+  speed?: number;
+  easing?: string;
+  touchEnabled?: boolean;
+  touchThreshold?: number;
+  effect?: 'slide' | 'fade' | 'scale' | 'cube';
+  parallax?: boolean;
+  className?: string;
+  arrowStyle?: 'default' | 'minimal' | 'rounded';
+  dotStyle?: 'default' | 'line' | 'square';
+  height?: string;
+}
+
+const {
+  autoplay = true,
+  autoplayDelay = 4000,
+  loop = true,
+  showArrows = true,
+  showDots = true,
+  showCounter = false,
+  slidesPerView = { mobile: 1, tablet: 2, desktop: 3 },
+  spaceBetween = 20,
+  speed = 800,
+  easing = 'easeOutQuad',
+  touchEnabled = true,
+  touchThreshold = 50,
+  effect = 'slide',
+  parallax = false,
+  className = '',
+  arrowStyle = 'default',
+  dotStyle = 'default',
+  height = 'h-80'
+} = Astro.props;
+
+const carouselId = `carousel-${Math.random().toString(36).substr(2, 9)}`;
+
+const arrowClasses = {
+  default: 'bg-white/90 hover:bg-white shadow-lg hover:shadow-xl',
+  minimal: 'bg-transparent border-2 border-white/80 text-white hover:bg-white/20',
+  rounded: 'bg-gradient-to-r from-blue-500 to-purple-600 text-white hover:from-blue-600 hover:to-purple-700'
+};
+
+const dotClasses = {
+  default: 'w-3 h-3 rounded-full bg-white/50 hover:bg-white/80',
+  line: 'w-8 h-1 bg-white/50 hover:bg-white/80',
+  square: 'w-3 h-3 bg-white/50 hover:bg-white/80'
+};
+---
+
+<div
+  id={carouselId}
+  class={`touch-carousel relative w-full overflow-hidden ${height} ${className}`}
+  data-autoplay={autoplay}
+  data-autoplay-delay={autoplayDelay}
+  data-loop={loop}
+  data-speed={speed}
+  data-easing={easing}
+  data-touch-enabled={touchEnabled}
+  data-touch-threshold={touchThreshold}
+  data-effect={effect}
+  data-parallax={parallax}
+  data-slides-mobile={slidesPerView.mobile}
+  data-slides-tablet={slidesPerView.tablet}
+  data-slides-desktop={slidesPerView.desktop}
+  data-space-between={spaceBetween}
+>
+  <!-- Contenedor principal -->
+  <div class="relative w-full h-full">
+    <div class="overflow-hidden w-full h-full">
+      <div class="flex h-full carousel-track transition-transform duration-300">
+        <slot />
+      </div>
+    </div>
+
+    {parallax && (
+      <div class="absolute inset-0 bg-gradient-to-br from-black/10 to-transparent pointer-events-none z-1"></div>
+    )}
+  </div>
+
+  {showArrows && (
+    <div class="absolute top-1/2 left-0 right-0 -translate-y-1/2 flex justify-between pointer-events-none z-3 px-4">
+      <button
+        class={`carousel-prev pointer-events-auto rounded-full w-12 h-12 flex items-center justify-center cursor-pointer transition-all duration-300 ${arrowClasses[arrowStyle]} hover:scale-110 active:scale-95`}
+        aria-label="Slide anterior"
+      >
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+          <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <button
+        class={`carousel-next pointer-events-auto rounded-full w-12 h-12 flex items-center justify-center cursor-pointer transition-all duration-300 ${arrowClasses[arrowStyle]} hover:scale-110 active:scale-95`}
+        aria-label="Slide siguiente"
+      >
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+          <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  )}
+
+  {showDots && (
+    <div class="carousel-dots absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-3"></div>
+  )}
+
+  {showCounter && (
+    <div class="carousel-counter absolute top-4 right-4 bg-black/50 text-white px-3 py-1 rounded-full text-sm font-medium z-3">
+      <span class="current-slide">1</span>/<span class="total-slides">1</span>
+    </div>
+  )}
+
+  <div class="carousel-loading absolute inset-0 flex items-center justify-center bg-gray-100/80 z-10">
+    <div class="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+  </div>
+</div>
+
+<script>
+  import { animate } from "animejs";
+
+  // Extender la interfaz HTMLElement para añadir carouselInstance
+  declare global {
+    interface HTMLElement {
+      carouselInstance?: TouchCarousel;
+    }
+  }
+
+  class TouchCarousel {
+    element: HTMLElement;
+    track: HTMLElement | null;
+    slides: HTMLElement[];
+    currentSlide: number;
+    isAnimating: boolean;
+    autoplayTimer: ReturnType<typeof setTimeout> | null;
+    touchStartX: number;
+    touchEndX: number;
+    isDragging: boolean;
+    config: {
+      autoplay: boolean;
+      autoplayDelay: number;
+      loop: boolean;
+      speed: number;
+      easing: string;
+      touchEnabled: boolean;
+      touchThreshold: number;
+      effect: string;
+      parallax: boolean;
+      slidesPerView: { mobile: number; tablet: number; desktop: number };
+      spaceBetween: number;
+    };
+
+    constructor(element: HTMLElement) {
+      this.element = element;
+      this.track = element.querySelector(".carousel-track");
+      this.slides = [];
+      this.currentSlide = 0;
+      this.isAnimating = false;
+      this.autoplayTimer = null;
+      this.touchStartX = 0;
+      this.touchEndX = 0;
+      this.isDragging = false;
+
+      this.config = {
+        autoplay: element.dataset.autoplay === "true",
+        autoplayDelay: parseInt(element.dataset.autoplayDelay || "4000", 10),
+        loop: element.dataset.loop === "true",
+        speed: parseInt(element.dataset.speed || "800", 10),
+        easing: element.dataset.easing || "easeOutQuad",
+        touchEnabled: element.dataset.touchEnabled === "true",
+        touchThreshold: parseInt(element.dataset.touchThreshold || "50", 10),
+        effect: element.dataset.effect || "slide",
+        parallax: element.dataset.parallax === "true",
+        slidesPerView: {
+          mobile: parseInt(element.dataset.slidesMobile || "1", 10),
+          tablet: parseInt(element.dataset.slidesTablet || "2", 10),
+          desktop: parseInt(element.dataset.slidesDesktop || "3", 10),
+        },
+        spaceBetween: parseInt(element.dataset.spaceBetween || "20", 10),
+      };
+
+      this.init();
+    }
+
+    init() {
+      if (!this.track) return;
+
+      this.setupSlides();
+      this.setupControls();
+      // this.setupDots();
+      // this.updateCounter();
+      // this.setupTouchEvents();
+      // this.setupResizeObserver();
+
+      const loading = this.element.querySelector(".carousel-loading");
+      if (loading) loading.classList.add("hidden");
+
+      if (this.config.autoplay) this.startAutoplay();
+      this.updateLayout();
+    }
+
+    setupSlides() {
+      if (!this.track) return;
+      this.slides = Array.from(this.track.children) as HTMLElement[];
+    }
+
+    setupControls() {
+      const prevButton = this.element.querySelector('.carousel-prev');
+      const nextButton = this.element.querySelector('.carousel-next');
+
+      if (prevButton) prevButton.addEventListener('click', () => this.prev());
+      if (nextButton) nextButton.addEventListener('click', () => this.next());
+    }
+
+    getCurrentSlidesPerView(): number {
+      const width = window.innerWidth;
+      if (width >= 1024) return this.config.slidesPerView.desktop;
+      if (width >= 768) return this.config.slidesPerView.tablet;
+      return this.config.slidesPerView.mobile;
+    }
+
+    updateLayout() {
+      const slidesPerView = this.getCurrentSlidesPerView();
+      const gap = this.config.spaceBetween;
+
+      // Calcular el ancho base para cada slide sin el gap
+      const baseSlideWidth = 100 / slidesPerView;
+
+      this.slides.forEach((slide: HTMLElement, index: number) => {
+        // Ajustar el ancho para tener en cuenta el gap entre slides
+        // Si hay N slides, hay N-1 gaps si el gap se aplica entre ellos.
+        // Aquí ajustamos el ancho de cada slide para que ocupe su porción de espacio
+        // y el margen derecho para el gap.
+        if (index < this.slides.length - 1) { // Apply margin to all but the last slide
+          slide.style.width = `calc(${baseSlideWidth}% - ${gap - (gap / slidesPerView)}px)`;
+          slide.style.marginRight = `${gap}px`;
+        } else { // Last slide
+          slide.style.width = `calc(${baseSlideWidth}% - ${(gap / slidesPerView)}px)`;
+          slide.style.marginRight = `0px`; // No margin after the last slide
+        }
+      });
+
+      this.goToSlide(this.currentSlide, false);
+    }
+
+
+    goToSlide(index: number, doAnimate = true) { // Corregido: tipo 'number' para index
+      if (this.isAnimating || !this.track) return;
+
+      const slidesPerView = this.getCurrentSlidesPerView();
+      const maxIndex = this.slides.length - slidesPerView;
+
+      // Ensure index is within valid bounds
+      let newIndex = Math.max(0, Math.min(index, maxIndex));
+
+      // Handle loop behavior for navigation if desired (not fully implemented in next/prev yet)
+      if (this.config.loop && this.slides.length > slidesPerView) {
+        if (index < 0) {
+          newIndex = maxIndex;
+        } else if (index > maxIndex) {
+          newIndex = 0;
+        }
+      }
+
+      this.currentSlide = newIndex;
+
+      const firstSlide = this.slides[0];
+      if (!firstSlide) return;
+
+      // Recalcular el slideWidth basado en el diseño actual después de updateLayout
+      // offsetWidth incluye el padding y el border, pero no el margin.
+      // Así que necesitamos sumarle el `spaceBetween` para el cálculo del desplazamiento.
+      let slideWidthWithGap = firstSlide.offsetWidth + this.config.spaceBetween;
+
+      // Si el último slide no tiene margin-right, el desplazamiento debe ser un poco diferente
+      // para asegurar que el último slide visible esté correctamente alineado.
+      // Esta es una aproximación, puede necesitar ajustes finos dependiendo del comportamiento exacto de `spaceBetween`.
+      // Para un carrusel donde cada slide tiene `margin-right` excepto el último:
+      // El desplazamiento total es la suma de los anchos de los slides y sus `margin-right` hasta `currentSlide`.
+      let translateX = 0;
+      for (let i = 0; i < this.currentSlide; i++) {
+        // Cada slide tiene su width calculado y su margin-right (si no es el último)
+        translateX += this.slides[i].offsetWidth + (i < this.slides.length - 1 ? this.config.spaceBetween : 0);
+      }
+      translateX = -translateX;
+
+
+      if (doAnimate) {
+        this.isAnimating = true;
+        animate(this.track, {
+          translateX,
+          duration: this.config.speed,
+          easing: this.config.easing,
+          complete: () => { this.isAnimating = false; }
+        });
+      } else {
+        this.track.style.transform = `translateX(${translateX}px)`;
+      }
+    }
+
+    next() {
+      const slidesPerView = this.getCurrentSlidesPerView();
+      const maxIndex = this.slides.length - slidesPerView;
+
+      if (this.config.loop && this.currentSlide >= maxIndex) {
+        this.goToSlide(0); // Volver al inicio si es loop y estamos al final
+      } else {
+        this.goToSlide(this.currentSlide + 1);
+      }
+    }
+    prev() {
+      const slidesPerView = this.getCurrentSlidesPerView();
+      const maxIndex = this.slides.length - slidesPerView;
+
+      if (this.config.loop && this.currentSlide <= 0) {
+        this.goToSlide(maxIndex); // Ir al final si es loop y estamos al inicio
+      } else {
+        this.goToSlide(this.currentSlide - 1);
+      }
+    }
+
+    startAutoplay() {
+      if (!this.config.autoplay) return;
+      this.stopAutoplay();
+      this.autoplayTimer = setTimeout(() => {
+        this.next();
+        this.startAutoplay();
+      }, this.config.autoplayDelay);
+    }
+
+    stopAutoplay() {
+      if (this.autoplayTimer) clearTimeout(this.autoplayTimer);
+      this.autoplayTimer = null;
+    }
+  }
+
+  document.addEventListener("astro:page-load", () => {
+    document.querySelectorAll(".touch-carousel").forEach(el => {
+      // Cast el to HTMLElement to ensure carouselInstance can be added
+      const carouselElement = el as HTMLElement;
+      if (!carouselElement.carouselInstance) {
+        carouselElement.carouselInstance = new TouchCarousel(carouselElement);
+      }
+    });
+  });
+</script>

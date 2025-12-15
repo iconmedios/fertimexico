@@ -1,0 +1,44 @@
+---
+import CoverBG from "@components/CoverBG.astro";
+import Layout from "./Layout.astro";
+import type { Props as SEOProps } from "@components/base/SeoHead.astro";
+
+export interface Props {
+	seo?: SEOProps;
+	topline?: string;
+	titlepage: string ;
+	subtitle?: string | undefined;
+	text?: string
+	bgimg?: string;
+	minimg?: string;
+}
+
+const { seo, topline, titlepage, subtitle, bgimg, minimg, text } = Astro.props as Props;
+
+---
+<Layout {seo}>
+	<section id="page-head" class="bg-accent-600  text-white relative p-0" >
+		<!-- <CoverBG bgimg={bgimg}  classCover="bg-gradient-to-b from-brand-300/40 via-10% object-bottom to-brand-500" classImage="opacity-80 "   /> -->
+		<CoverBG bgimg={bgimg} minimg={minimg} altimg={titlepage}  classCover="bg-accent" classImage="opacity-10 h-full "   />
+		<div class="container pt-70 lg:pt-40 pb-16 relative z-3 flex items-end min-h-80">
+			<div class="relative z-4 xl:w-65% lg:w-70% ">
+				{topline && <p class="uppercase -mb-1 leading-loose text-sm space-x-sm ">{topline}</p>}
+				<h1 class="flex ic">{titlepage} 
+					<span>
+						
+	
+					</span>
+				</h1>
+				{text && <p class="uppercase mb-4">{text}</p>}
+				{subtitle && <p>{subtitle}</p>}
+				
+
+			
+			</div>
+		</div>
+	<div class="h-2 relative z-3"></div>
+	</section>
+	<slot/>
+</Layout>
+
+

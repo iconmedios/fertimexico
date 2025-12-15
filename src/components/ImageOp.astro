@@ -1,0 +1,24 @@
+---
+export interface Props {
+/** * Ruta de la imagen para pantallas grandes (801px y más). */
+  minImage: string;
+  maxImage: string;
+  alt: string;
+  class?: string;
+}
+
+const { minImage, maxImage, alt, class: className } = Astro.props;
+---
+
+<picture aria-hidden="true">
+  <source srcset={ minImage } media="(max-width: 800px)">
+  <source srcset={ maxImage } media="(min-width: 801px)">
+  <img 
+    src={maxImage} 
+    alt={alt}
+    class:list={[className, " object-cover"]}
+    loading="lazy" 
+    decoding="async"
+    aria-hidden="true" >
+</picture>
+

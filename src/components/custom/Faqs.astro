@@ -1,0 +1,36 @@
+---
+import Acordeon from "@components/Acordeon.astro";
+import ImageOp from "@components/ImageOp.astro";
+import { almacen } from "@lib/site.ts";
+import Separador from "./Separador.astro";
+
+const data = almacen[0];
+const m = data.image;
+
+const preguntas = data.preguntas;
+---
+
+<Separador
+    title="FAQ'S"
+    subtitle="Preguntas Frecuentes"
+    iconurl="/fertimex/elements/check-ferti.svg"
+/>
+<section id="faqs">
+    <div class="container">
+        <div
+            class="container grid lg:grid-cols-2 gap-8 items-center relative z-1"
+        >
+            <div class="grid gap-6 items-start">
+                <Acordeon items={preguntas} />
+            </div>
+            <div>
+                <ImageOp
+                    maxImage={m.i16.md.url}
+                    minImage={m.i16.th.url}
+                    alt={data.subtitle}
+                    class="aspect-6/4"
+                />
+            </div>
+        </div>
+    </div>
+</section>

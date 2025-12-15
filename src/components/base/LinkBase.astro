@@ -1,0 +1,38 @@
+---
+// este link escapa a la transtition en header manejar el active
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'a'>;
+
+const { href, class: className, ...props } = Astro.props;
+
+const { pathname } = Astro.url;
+const isActive = href === pathname || href === pathname.replace(/\/$/, '');
+---
+<a href={href} class:list={[className, { active: isActive }]} {...props}>
+    <slot />
+</a>
+
+<script>
+    // Selecciona todos los enlaces que contienen la clase 'active'
+    const links = document.querySelectorAll('a[href]');
+
+    // Función para actualizar la clase 'active'
+    function updateActiveLinks() {
+        const currentPathname = window.location.pathname;
+        links.forEach(link => {
+            const linkHref = link.getAttribute('href');
+            if (linkHref === currentPathname || linkHref === currentPathname.replace(/\/$/, '')) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+    }
+
+    // Llama a la función al cargar la página por primera vez
+    updateActiveLinks();
+
+    // Escucha el evento astro:page-load para actualizaciones del cliente
+    document.addEventListener('astro:page-load', updateActiveLinks);
+</script>

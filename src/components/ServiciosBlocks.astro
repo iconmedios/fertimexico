@@ -1,0 +1,42 @@
+---
+import { donantes, banco, lab, almacen } from "@lib/site.ts"
+
+const menu = [
+  ...donantes,
+  ...lab,
+  ...almacen
+]
+
+// Lista aleatoria de colores de fondo
+const bgClasses = [
+  "bg-brand-100 text-brand-500",
+  "bg-brand-200 text-brand-600",
+  "bg-brand-300 text-brand-50",
+  "bg-brand-400 text-brand-100",
+  "bg-brand-500 text-brand-50",
+  "bg-brand-600 text-brand-100",
+ 
+];
+// Función para barajar las clases
+const shuffleArray = (array :string[]) => {
+  return array.sort(() => Math.random() - 0.5);
+};
+
+// Barajar la lista de clases
+const shuffledBgClasses = shuffleArray(bgClasses);
+
+const { classServices, ...props } = Astro.props;
+---
+
+<ul class:list={["grid md:grid-cols-2 lg:grid-cols-4 gap-8 p-2 w-full text-white ", classServices]} {...props}>
+  {menu.map(({ title, subtitle }, index) => (
+    <li class="">
+      <a class="relative font-500 overflow-hidden hover:text-white " href="">
+        {/* <img class="all300 hover:scale-105%" src="" alt={title} width="600" height="400"  /> */}
+        <span class="block py-4 text-brand-50"> {title} </span>
+      </a>
+      <p class="font-400"> {subtitle} </p>
+  
+    </li>
+  ))}
+</ul>

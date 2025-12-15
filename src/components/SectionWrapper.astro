@@ -1,0 +1,22 @@
+---
+import CoverBG from "@components/CoverBG.astro";
+
+
+
+
+export interface Props {
+
+	bgimg?: string;
+	bgmd?: string;
+  variant?: "banner" | "card" | "slider" | "service";
+  theme?: "light" | "dark" | "gradient";
+	
+}
+const {bgimg, bgmd, variant = "video", theme = "light", ...props } = Astro.props as Props;
+
+---
+
+<section class="bg-brand-500 text-white/80 relative p-0" ...props >
+		<CoverBG bgimg={bgimg} minimg={bgmd} classCover=" bg-gradient-to-l from-white/10 via-60%  to-brand-500 " classImage="opacity-50"   />
+    <slot/>	
+</section>

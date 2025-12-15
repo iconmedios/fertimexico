@@ -1,0 +1,24 @@
+---
+import { config } from "@lib/site.ts";
+const { site } = config;
+const { class: Logoclass, logo1, logo2 } = Astro.props;
+---
+
+<a
+    href="/"
+    class:list={[Logoclass]}
+    aria-label="Enlace de logotipo para ir a inicio"
+>
+    <img
+        class:list={["w-full", logo1]}
+        src={site.logov1}
+        alt={site.sitename}
+        width="100"
+    />
+    <img
+        class:list={["w-full", logo2]}
+        src={site.logov2}
+        alt={site.sitename}
+        width="100"
+    />
+</a>

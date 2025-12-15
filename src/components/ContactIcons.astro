@@ -1,0 +1,25 @@
+---
+import IcOutlineEmail from "./icons/IcOutlineEmail.astro";
+import IcOutlineWhatsapp from "./icons/IcOutlineWhatsapp.astro";
+import { config } from "@lib/site";
+
+const {site} = config
+
+const wsurl = "https://wa.me/"
+const email = site.email;
+const mailto = "mailto:"+email
+const whatsapp = wsurl+site.phone
+
+const { ...props } = Astro.props;
+
+
+
+
+
+
+---
+
+<ul {...props} >
+  <!-- <li><a href={whatsapp} ><IcOutlineWhatsapp /></a></li> -->
+  <li><a href={mailto} > <IcOutlineEmail /></a></li>
+</ul>

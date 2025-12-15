@@ -1,0 +1,56 @@
+---
+import Layout from "./Layout.astro";
+import type { Props as SEOProps } from "@components/base/SeoHead.astro";
+import CoverBG from "@components/CoverBG.astro";
+import { Icon } from "astro-icon/components";
+
+export interface Props {
+	seo?: SEOProps;
+	topline?: string;
+	pagetitle: string;
+	subtitle?: string;
+	excerpt?: string;
+	tagline?: string;
+	image?: string;
+	minimg?: string;
+}
+const { seo, topline, pagetitle, subtitle, image, minimg, excerpt, tagline } =
+	Astro.props as Props;
+---
+
+<Layout {seo}>
+	<section id="banco-de-semen" class="text-white relative p-0">
+		<CoverBG
+			bgimg={image}
+			minimg={minimg}
+			classCover="bg-gradient-to-l from-accent-500/10 via-70%  to-accent-500"
+			classImage="opacity-100"
+		/>
+		<div class="container pt-40 min-h-90vh flex items-end relative z-3">
+			<div class="xl:w-3/4 grid gap-4 pb-20">
+				<img
+					class="w-30 h-auto"
+					src="/fertimex/2008.webp"
+					alt="desde 2008 lafer"
+				/>
+				<h1 class="text-fs-8xl font-300 leading-none">{pagetitle}</h1>
+				{subtitle && <p class="uppercase">{subtitle}</p>}
+				{excerpt && <p class="fs-md leading-normal ">{excerpt}</p>}
+				{tagline && <p class="leading-normal">{tagline}</p>}
+				<div class="pt-8">
+					<a
+						class="btn-solid-accent-600 hover:bg-accent-700"
+						href="#contacto"
+					>
+						<Icon
+							name="carbon:phone-voice"
+							class="text-white w-8"
+						/>
+						55 3214 7274</a
+					>
+				</div>
+			</div>
+		</div>
+	</section>
+	<slot />
+</Layout>

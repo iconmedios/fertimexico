@@ -1,0 +1,132 @@
+:root {
+
+
+  --color-primary-50: #ccd0e1;
+  --color-primary-100: #a5acc9;
+  --color-primary-200: #7e88b2;
+  --color-primary-300: #5a6798;
+  --color-primary-400: #434c71;
+  --color-primary-500: #2c324a;
+  --color-primary-600: #24283c;
+  --color-primary-700: #1b1f2e;
+  --color-primary-800: #131520;
+  --color-primary-900: #0b0c12;
+  --color-accent-50: #e5ebec;
+  --color-accent-100: #d0dbdd;
+  --color-accent-200: #bcccce;
+  --color-accent-300: #a0b7ba;
+  --color-accent-400: #85a2a5;
+  --color-accent-500: #6a8c90;
+  --color-accent-600: #557175;
+  --color-accent-700: #415659;
+  --color-accent-800: #2d3b3d;
+  --color-accent-900: #192122;
+  --color-neutral-50: #e3e4e6;
+  --color-neutral-100: #cdced2;
+  --color-neutral-200: #b7b8be;
+  --color-neutral-300: #a0a2aa;
+  --color-neutral-400: #8a8c95;
+  --color-neutral-500: #747681;
+  --color-neutral-600: #60626b;
+  --color-neutral-700: #4c4d54;
+  --color-neutral-800: #38393e;
+  --color-neutral-900: #1e1f22;
+  --color-ferti-50: #fdfaf7;
+  --color-ferti-100: #faf4ee;
+  --color-ferti-200: #f6ece2;
+  --color-ferti-300: #f3e5d9;
+  --color-ferti-400: #f0dfcf;
+  --color-ferti-500: #edd8c5;
+  --color-ferti-600: #e8cdb5;
+  --color-ferti-700: #e3c1a3;
+  --color-ferti-800: #ddb592;
+  --color-ferti-900: #d7aa80;
+
+  /* ====================================================== */
+  /* Variables de control global */
+  /* ====================================================== */
+
+  --type-ratio: 1.176;
+  --type-scale-multiplier: 1;
+
+  /* Variables para la operación fluida */
+  --vp-min: 600;
+  --vp-max: 1360;
+  --fso-min: (100vw - 1px * var(--vp-min)) / (var(--vp-max) - var(--vp-min));
+
+  /* ====================================================== */
+  /* Escala tipográfica fluida */
+  /* ====================================================== */
+
+  --fs-xs: calc(clamp(0.678rem, calc(0.678rem + (0.723 - 0.678) * var(--fso-min)), 0.723rem) * var(--type-scale-multiplier));
+  /* Extra Small */
+  --fs-sm: calc(clamp(0.797rem, calc(0.797rem + (0.850 - 0.797) * var(--fso-min)), 0.850rem) * var(--type-scale-multiplier));
+  /* Small */
+  --fs-base: calc(clamp(0.938rem, calc(0.938rem + (1.000 - 0.938) * var(--fso-min)), 1.000rem) * var(--type-scale-multiplier));
+  /* Base */
+  --fs-md: var(--fs-base);
+  /* Medium */
+  --fs-lg: calc(clamp(1.114rem, calc(1.114rem + (1.211 - 1.114) * var(--fso-min)), 1.211rem) * var(--type-scale-multiplier));
+  /* Large */
+  --fs-xl: calc(clamp(1.322rem, calc(1.322rem + (1.466 - 1.322) * var(--fso-min)), 1.466rem) * var(--type-scale-multiplier));
+  /* Extra Large */
+  --fs-2xl: calc(clamp(1.570rem, calc(1.570rem + (1.773 - 1.570) * var(--fso-min)), 1.773rem) * var(--type-scale-multiplier));
+  /* 2X Large */
+  --fs-3xl: calc(clamp(1.865rem, calc(1.865rem + (2.142 - 1.865) * var(--fso-min)), 2.142rem) * var(--type-scale-multiplier));
+  /* 3X Large */
+  --fs-4xl: calc(clamp(2.214rem, calc(2.214rem + (2.587 - 2.214) * var(--fso-min)), 2.587rem) * var(--type-scale-multiplier));
+  /* 4X Large */
+  --fs-5xl: calc(clamp(2.629rem, calc(2.629rem + (3.121 - 2.629) * var(--fso-min)), 3.121rem) * var(--type-scale-multiplier));
+  /* 5X Large */
+  --fs-6xl: calc(clamp(3.120rem, calc(3.120rem + (3.764 - 3.120) * var(--fso-min)), 3.764rem) * var(--type-scale-multiplier));
+  /* 6X Large */
+  --fs-7xl: calc(clamp(3.704rem, calc(3.704rem + (4.536 - 3.704) * var(--fso-min)), 4.536rem) * var(--type-scale-multiplier));
+  /* 7X Large */
+  --fs-8xl: calc(clamp(4.396rem, calc(4.396rem + (5.463 - 4.396) * var(--fso-min)), 5.463rem) * var(--type-scale-multiplier));
+  /* 8X Large */
+  --fs-9xl: calc(clamp(5.217rem, calc(5.217rem + (6.577 - 5.217) * var(--fso-min)), 6.577rem) * var(--type-scale-multiplier));
+  /* 9X Large */
+
+
+  /*COLORES DE SISTEMA */
+
+  --error: #d6322c;
+  --success: #6f9e23;
+  --warning: #fcbf49;
+  --info: #227cbd;
+
+
+  /* ====================================================== */
+  /* 4. Escala de espaciado basada en tipografía */
+  /* ====================================================== */
+
+  --space-xs: calc(var(--fs-xs) / 4);
+  /* ~5-6px */
+  --space-sm: calc(var(--fs-sm) / 2);
+  /* ~8-10px */
+  --space-base: var(--fs-base);
+  /* 16-18px */
+  --space-md: var(--fs-md);
+  /* 16-18px - igual que base */
+  --space-lg: var(--fs-lg);
+  /* 20-22.5px */
+  --space-xl: var(--fs-xl);
+  /* 25-28px */
+  --space-2xl: var(--fs-2xl);
+  /* 31-35px */
+  --space-3xl: var(--fs-3xl);
+  /* 39-44px */
+  --space-4xl: var(--fs-4xl);
+  /* 49-55px */
+  --space-5xl: var(--fs-5xl);
+  /* 61-69px */
+  --space-6xl: var(--fs-6xl);
+  /* 76-86px */
+  --space-7xl: var(--fs-7xl);
+  /* 95-108px */
+  --space-8xl: var(--fs-8xl);
+  /* 119-135px */
+  --space-9xl: var(--fs-9xl);
+  /* 149-169px */
+
+}

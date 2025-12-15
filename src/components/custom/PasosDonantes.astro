@@ -1,0 +1,100 @@
+---
+import { inicio } from "@lib/site.ts";
+const { donantes } = inicio;
+const donante = "/fertimex/donante.webp";
+---
+
+<section class="relative overflow-hidden px-4 bg-">
+  <!-- Columna Izquierda -->
+  <h2 class="text-fs-3xl text-center text-accent mb-20">{donantes.title}</h2>
+  <div class="container grid grid-cols-1 md:grid-cols-3">
+    <div class="bg-accent-100/60 relative z-10 p-4">
+      <p class="text-gray-600 fs-md leading-relaxed">{donantes.tagline}</p>
+
+      <ul class="space-y-6 pt-8 relative">
+        {
+          donantes.pasos.map((paso, i) => (
+            <li class="flex items-center gap-4 relative z-2 ">
+              <span
+                class:list={[
+                  "flex icc rounded-full text-white",
+                  {
+                    "bg-accent-400": i === 0,
+                    "bg-accent-500": i === 1,
+                    "bg-accent-600": i === 2,
+                    "bg-accent-700": i === 3,
+                    "bg-accent-800": i === 4,
+                  },
+                ]}
+              >
+                <span class="grid w-12 h-12 icc text-center rounded-full text-6 ">
+                  {" "}
+                  {i + 1}
+                </span>
+              </span>
+              <span>{paso}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- Columna Centro (Imagen) -->
+    <div class="flex items-end lg:items-center justify-center">
+      {
+        donantes.image && (
+          <img
+            class="absolute -bottom-10 md:w-140 h-auto z-0 "
+            src={donante}
+            alt={donantes.title}
+            class="max-w-full h-auto"
+          />
+        )
+      }
+    </div>
+
+    <div class="relative z-1 p-6 bg-white/50">
+      <!-- Columna Derecha (Formulario) -->
+      <form class="space-y-6">
+        {
+          donantes.form.map((field) => (
+            <div class="space-y-2">
+              <h4 class=" text-brand">
+                {" "}
+                <span>+</span> {field.label}
+              </h4>
+
+              <div class="flex flex-wrap gap-2 checkbox-wrapper-15 pt-6">
+                <div class="grid md:grid-cols-2 gap-2">
+                  {field.options.map((option) =>
+                    typeof option === "string" ? (
+                      <label class="flex items-center gap-1 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          name={field.label}
+                          value={option}
+                          class="h-4 w-4 border-gray-400  "
+                        />
+                        <span>{option}</span>
+                      </label>
+                    ) : (
+                      <label class="flex items-center gap-2 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          name={field.label}
+                          value={option.color}
+                          class={`h-4 w-4 border-${option.clase} border-4 peer-checked:ring-2 peer-checked:ring-offset-1 before:bg-${option.clase}`}
+                        />
+                        <span>{option.color}</span>
+                      </label>
+                    ),
+                  )}
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </form>
+    </div>
+  </div>
+</section>

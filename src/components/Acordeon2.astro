@@ -1,0 +1,232 @@
+---
+// Interfaces para las propiedades del componente
+interface Acordeon {
+  title: string;
+  description: string[];
+}
+
+interface Props {
+  items: Acordeon[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="accordion-container max-w-2xl mx-auto">
+  {items.map((item, index) => (
+    <div 
+      class="accordion-item border border-gray-200 rounded-lg mb-2 overflow-hidden transition-all duration-300 hover:shadow-md"
+      data-accordion-item={index}
+    >
+      <button
+        class="accordion-header w-full px-6 py-4 text-left bg-white hover:bg-gray-50 transition-colors duration-200 flex items-center justify-between group"
+        data-accordion-trigger={index}
+        type="button"
+        aria-expanded="false"
+      >
+        <div class="flex items-center gap-4">
+          <span 
+            class="accordion-icon transform transition-transform duration-300 text-blue-600"
+            data-accordion-icon={index}
+          >
+            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 32 32">
+              <path fill="currentColor" d="m18 6l-1.43 1.393L24.15 15H4v2h20.15l-7.58 7.573L18 26l10-10z"/>
+            </svg>
+          </span>
+          <span class="font-medium text-gray-900 group-hover:text-blue-600 transition-colors duration-200">
+            {item.title}
+          </span>
+        </div>
+        <svg 
+          class="accordion-chevron w-5 h-5 text-gray-500 transform transition-transform duration-300"
+          data-accordion-chevron={index}
+          fill="none" 
+          stroke="currentColor" 
+          viewBox="0 0 24 24"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </button>
+      
+      <div
+        class="accordion-content overflow-hidden transition-all duration-300 ease-in-out"
+        data-accordion-content={index}
+        style="max-height: 0px;"
+      >
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100">
+          <div class="text-gray-700 leading-relaxed space-y-2">
+            {item.description.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  ))}
+</div>
+
+<script>
+  interface AccordionState {
+    isOpen: boolean;
+    contentHeight: number;
+  }
+
+  class Accordion {
+    private items: Map<number, AccordionState> = new Map();
+    private readonly ANIMATION_DURATION = 300;
+    private readonly singleOpen: boolean = true;
+    private initialized = false;
+    private throttledRecalculate: () => void = () => {};
+
+    constructor() {
+      if (this.initialized) return;
+      this.initialized = true;
+
+      this.init();
+      this.setupThrottledRecalculate();
+      this.setupEventListeners();
+    }
+
+    private init(): void {
+      const triggers = document.querySelectorAll('[data-accordion-trigger]');
+      triggers.forEach((trigger) => {
+        const index = parseInt(trigger.getAttribute('data-accordion-trigger') || '0');
+        this.items.set(index, { isOpen: false, contentHeight: 0 });
+        this.calculateContentHeight(index);
+        trigger.addEventListener('click', () => this.toggle(index));
+      });
+    }
+
+    private setupEventListeners(): void {
+      window.addEventListener('resize', this.throttledRecalculate);
+    }
+
+    private calculateContentHeight(index: number): void {
+      const content = document.querySelector(`[data-accordion-content="${index}"]`) as HTMLElement;
+      if (!content) return;
+      const wasOpen = content.classList.contains('accordion-open');
+      const originalMaxHeight = content.style.maxHeight;
+
+      if (!wasOpen) {
+        content.style.maxHeight = 'none';
+      }
+
+      const height = content.scrollHeight;
+
+      if (!wasOpen) {
+        content.style.maxHeight = originalMaxHeight;
+      }
+      
+      const state = this.items.get(index);
+      if (state) {
+        state.contentHeight = height;
+      }
+    }
+
+    private toggle(index: number): void {
+      const state = this.items.get(index);
+      if (!state) return;
+
+      const isOpening = !state.isOpen;
+      
+      if (this.singleOpen && isOpening) {
+        this.closeAll(index);
+      }
+      
+      if (isOpening) {
+        this.open(index);
+      } else {
+        this.close(index);
+      }
+    }
+
+    private open(index: number): void {
+      const state = this.items.get(index);
+      if (!state || state.isOpen) return;
+
+      const content = document.querySelector(`[data-accordion-content="${index}"]`) as HTMLElement;
+      const chevron = document.querySelector(`[data-accordion-chevron="${index}"]`) as HTMLElement;
+      const icon = document.querySelector(`[data-accordion-icon="${index}"]`) as HTMLElement;
+      const trigger = document.querySelector(`[data-accordion-trigger="${index}"]`) as HTMLElement;
+
+      if (!content) return;
+      state.isOpen = true;
+      content.style.maxHeight = `${state.contentHeight}px`;
+      
+      if (chevron) chevron.style.transform = 'rotate(180deg)';
+      if (icon) icon.style.transform = 'rotate(90deg)';
+      if (trigger) trigger.setAttribute('aria-expanded', 'true');
+      content.classList.add('accordion-open');
+    }
+
+    private close(index: number): void {
+      const state = this.items.get(index);
+      if (!state || !state.isOpen) return;
+
+      const content = document.querySelector(`[data-accordion-content="${index}"]`) as HTMLElement;
+      const chevron = document.querySelector(`[data-accordion-chevron="${index}"]`) as HTMLElement;
+      const icon = document.querySelector(`[data-accordion-icon="${index}"]`) as HTMLElement;
+      const trigger = document.querySelector(`[data-accordion-trigger="${index}"]`) as HTMLElement;
+
+      if (!content) return;
+      state.isOpen = false;
+      content.style.maxHeight = '0px';
+      
+      if (chevron) chevron.style.transform = 'rotate(0deg)';
+      if (icon) icon.style.transform = 'rotate(0deg)';
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
+
+      setTimeout(() => {
+        content.classList.remove('accordion-open');
+      }, this.ANIMATION_DURATION);
+    }
+
+    private closeAll(exceptIndex?: number): void {
+      this.items.forEach((_, index) => {
+        if (index !== exceptIndex) {
+          this.close(index);
+        }
+      });
+    }
+
+    private recalculateAllHeights(): void {
+      this.items.forEach((state, index) => {
+        this.calculateContentHeight(index);
+        
+        if (state.isOpen) {
+          const content = document.querySelector(`[data-accordion-content="${index}"]`) as HTMLElement;
+          if (content) {
+            content.style.maxHeight = `${state.contentHeight}px`;
+          }
+        }
+      });
+    }
+
+    private setupThrottledRecalculate(): void {
+      let timeoutId: number | null = null;
+      this.throttledRecalculate = () => {
+        if (timeoutId) {
+          clearTimeout(timeoutId);
+        }
+        timeoutId = window.setTimeout(() => {
+          this.recalculateAllHeights();
+          timeoutId = null;
+        }, 100);
+      };
+    }
+  }
+
+  // Lógica de inicialización para astro:page-load y DOMContentLoaded
+  const initializeAccordion = () => {
+    // Evita múltiples instancias al navegar
+    // No usamos window.accordionInstance para evitar el error de tipo.
+    new Accordion();
+  };
+
+  document.addEventListener('DOMContentLoaded', initializeAccordion);
+  document.addEventListener('astro:page-load', initializeAccordion);
+</script>
+
+<style>
+  /* Tus estilos CSS aquí */
+</style>

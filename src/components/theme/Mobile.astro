@@ -1,0 +1,119 @@
+---
+import MainMenu from "@components/theme/Menu.astro";
+import { config, lab } from "@lib/site";
+import { Image } from "astro:assets"; // 1. Importar el componente Image
+
+const { site } = config;
+const servicios = lab;
+---
+
+<!-- 2. Añadir atributos ARIA para accesibilidad -->
+<button
+    id="button-open"
+    aria-label="Abrir menú"
+    aria-expanded="false"
+    aria-controls="nav-mobile">☰</button
+>
+
+<!-- 3. Usar la etiqueta <nav> para semántica y añadir un botón de cierre -->
+<nav id="nav-mobile" class="navleft" transition:persist>
+    <div class="p-6 grid justify-between gap-4">
+        <!-- 4. Usar el componente <Image> de Astro para optimización -->
+        <img
+            class="w-40 h-auto p-2"
+            src={site.logov1}
+            alt="loglab"
+            width="200"
+            height="200"
+        />
+
+        <button
+            id="button-close"
+            class="absolute top-4 right-4 text-white text-2xl"
+            aria-label="Cerrar menú">&times;</button
+        >
+
+        <MainMenu class="mobile-menu mt-4" />
+    </div>
+
+    <style>
+        #nav-mobile {
+            @apply fixed h-screen all400 bg-primary-500 text-white/80 z-10 grid ic overflow-hidden lg:hidden;
+        }
+
+        /* RIGHT LEFT */
+        #nav-mobile.navrl {
+            @apply top-0 -right-80% w-80% md:-right-60% md:w-50vw;
+        }
+        #nav-mobile.navrl.visible {
+            @apply top-0 right-0;
+        }
+        /* TOP BOTTOM */
+        #nav-mobile.navtopb {
+            @apply left-0 -top-full w-full;
+        }
+        #nav-mobile.navtopb.visible {
+            @apply left-0 top-0;
+        }
+        /* LEFT RIGHT */
+        #nav-mobile.navleft {
+            @apply top-0 -left-80% w-80% md:-left-60% md:w-50vw;
+        }
+        #nav-mobile.navleft.visible {
+            @apply top-0 left-0;
+        }
+
+        #button-open {
+            @apply lg:hidden text-gray-300 h-16 px-2 text-soft-10 text-10 pb-1;
+        }
+
+        .mobile-menu a {
+            @apply text-white hover:text-accent;
+        }
+        .mobile-menu a:hover {
+            @applyopacity-8;
+        }
+        .mobile-menu a.active {
+            @apply text-lg text-accent;
+        }
+        .mobile-logo img {
+            @apply w-12;
+        }
+    </style>
+
+    <script>
+        const openButton = document.getElementById(
+            "button-open",
+        ) as HTMLButtonElement;
+        const closeButton = document.getElementById(
+            "button-close",
+        ) as HTMLButtonElement;
+        const navMobile = document.getElementById("nav-mobile") as HTMLElement;
+
+        function toggleMenu(visible: boolean) {
+            navMobile.classList.toggle("visible", visible);
+            openButton.setAttribute("aria-expanded", visible.toString());
+        }
+
+        openButton.addEventListener("click", () => toggleMenu(true));
+        closeButton.addEventListener("click", () => toggleMenu(false));
+        navMobile.addEventListener("click", () => toggleMenu(false));
+
+        // Opcional: cerrar el menú si se hace clic fuera de él
+        document.addEventListener("click", (event) => {
+            if (
+                !navMobile.contains(event.target as Node) &&
+                !openButton.contains(event.target as Node)
+            ) {
+                toggleMenu(false);
+            }
+        });
+
+        // Cerrar con la tecla Escape
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && navMobile.classList.contains("visible")) {
+                toggleMenu(false);
+            }
+        });
+    </script>
+</nav>

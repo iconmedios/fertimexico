@@ -1,0 +1,13 @@
+---
+import { menu }  from '@lib/site'; 
+import Link from '../base/LinkBase.astro';
+
+const { class: className, ...props } = Astro.props;
+
+---
+<ul class:list={[className]} {...props}  transition:persist >
+    { menu.map( ({text, slug })=> (
+            <li><Link href={slug}>{text}</Link></li> 
+    ))}
+</ul>
+

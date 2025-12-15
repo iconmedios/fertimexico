@@ -1,0 +1,98 @@
+---
+import MainMenu from "@components/theme/Menu.astro";
+import Mobile from "./Mobile.astro";
+import Contact from "@components/Contact.astro";
+import Logo from "@components/logos/Logo.astro";
+---
+
+<header id="navbar" transition:persist>
+	<div class="container cactus overflow-hidden">
+		<div class="flex">
+			<Logo class="text-white" logo1="logo " logo2="logo2 " />
+			<img
+				class="w-12 md:w-16 h-auto mx-4"
+				src="/fertimex/2008.webp"
+				alt="desde 2008 lafer"
+				width="100"
+			/>
+		</div>
+		<nav class="flex icb gap-4">
+			<!-- <div class="fondo-bar"></div>  -->
+			<MainMenu class="navigation px-2" />
+			<Contact
+				class="hidden lg:flex"
+				classBtn="bg-accent-500 text-white hover:bg-brand-500 "
+				classIco=" hover:bg-brand-500 "
+			/>
+		</nav>
+	</div>
+	<Mobile />
+</header>
+
+<style is:global>
+	#navbar {
+		/* @apply fixed z-10 flex items-center w-full top-0 left-0 transition-all h-34 backdrop-blur-sm  ; */
+		@apply fixed z-10 flex items-center w-full top-0 left-0 -min-h-24 all300 bg-primary-500;
+	}
+	#navbar,
+	.container,
+	.cactus {
+		@apply flex items-center justify-between all300 py-2 w-full;
+	}
+	#navbar.sticky {
+		@apply top-0 bg-accent-100 h-16 p-0;
+	}
+	#navbar.sticky.base {
+		@apply top-0 bg-brand-800;
+	}
+
+	#navbar.sticky .container,
+	.cactus {
+		@apply top-16 all300;
+	}
+	/** Altura del logo debe ser la misma que el header */
+	#navbar .logo {
+		@apply all300 h-8 md:h-12;
+	}
+	#navbar.sticky .logo {
+		@apply h-0;
+	}
+	#navbar .logo2 {
+		@apply all300 h-0;
+	}
+	#navbar.sticky .logo2 {
+		@apply h-8 md:h-12;
+	}
+	#navbar .navigation {
+		@apply hidden lg:flex flex-justify-initial text-brand gap-4 uppercase;
+	}
+	#navbar .navigation a {
+		@apply text-14px leading-2 text-white;
+	}
+	#navbar.sticky .navigation a {
+		@apply text-14px leading-2 text-black;
+	}
+	#navbar .navigation a:hover {
+		@apply text-accent-600;
+	}
+	#navbar .contact {
+		@apply text-brand;
+	}
+	#navbar .navicons a:hover {
+		@apply text-brand/60;
+	}
+	.logo-svg {
+		@apply text-brand w-12 border-2 border-brand rounded-full p-1 all300;
+	}
+	.sticky .logo-svg {
+		@apply w-10 bg-brand-600;
+	}
+</style>
+
+<script>
+	const navBar = document.querySelector("#navbar") as HTMLElement;
+	window.addEventListener("scroll", () => {
+		let posScroll = window.scrollY;
+		navBar.classList.toggle("sticky", posScroll > 0);
+	});
+</script>

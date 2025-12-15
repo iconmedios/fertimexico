@@ -1,0 +1,88 @@
+<script>
+  import Swiper from "swiper";
+  import { Autoplay, Navigation, Pagination, Scrollbar } from "swiper/modules";
+
+  import "swiper/css";
+  import "swiper/css/autoplay";
+  import 'swiper/css/navigation';
+  import "swiper/css/pagination";
+  import "swiper/css/scrollbar";
+
+  function initSwiper() {
+    const swiperEl = document.querySelector(".swipercards");
+    if (!swiperEl) return; // evita error si no existe en la página
+
+    // destruir instancias previas para evitar duplicados
+    if ((swiperEl as any).swipercards) {
+      (swiperEl as any).swipercards.destroy(true, true);
+    }
+
+    new Swiper(".swipercards", {
+      modules: [Autoplay, Navigation, Pagination, Scrollbar],
+      loop: true,
+    slidesPerView: 1,
+      spaceBetween: 0,
+
+      autoplay: {
+        delay: 500,
+        disableOnInteraction: false,
+      },
+      speed: 1000,
+      freeMode: {
+        enabled: true,
+        momentum: false,
+      },
+      allowTouchMove: true,
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+      },
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+      },
+      scrollbar: {
+        el: ".swiper-scrollbar",
+      },
+    
+    });
+  }
+
+  //  inicializar en carga inicial
+  window.addEventListener("load", initSwiper);
+  //  inicializar en navegación Astro
+  document.addEventListener("astro:after-swap", initSwiper);
+</script>
+
+<section class="p-0">
+  <!-- Slider main container -->
+  <div class="swipercards mySwipe relative">
+    <div class="swiper-wrapper">
+     <div class="swiper-slide bg-zinc-500  "><img src="https://picsum.photos/1600/900?random=1?.webp" alt="" loading="lazy" ><span>Slide 1</span></div>
+          <div class="swiper-slide bg-zinc-400  "><img src="https://picsum.photos/1600/900?random=3?.webp" alt="" loading="lazy" ><span>Slide 2</span></div>
+          <div class="swiper-slide bg-zinc-500  "><img src="https://picsum.photos/1600/900?random=5?.webp" alt="" loading="lazy" ><span>Slide 4</span></div>
+         
+    </div>
+    <div class="swiper-pagination absolute top-30"></div>
+
+    <!-- If we need navigation buttons -->
+    <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+      
+<!-- 
+    <div class="swiper-scrollbar"></div> -->
+  </div>
+</section>
+
+<style>
+  .swipercards .swiper-clients {
+    @apply w-full h-80vh p-2 bg-black relative;
+  }
+  .swipercards  .swiper-slide {
+    @apply grid place-content-center overflow-hidden bg-zinc-900;
+  }
+
+  .swipercards  .swiper-slide img {
+    @apply h-200 w-full object-cover ;
+  }
+</style>

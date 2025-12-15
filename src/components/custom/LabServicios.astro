@@ -1,0 +1,38 @@
+---
+import { lab } from "@lib/site";
+import { Icon } from "astro-icon/components";
+
+const data = lab[0];
+
+const title = lab[0].title;
+const description = lab[0].description[0];
+---
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {
+        lab[0].servicios.map((servicio) => (
+            <article class="box-card-lg-slate-100 h-full flex flex-col group hover:border-accent-400 all300 relative overflow-hidden">
+                <div class="relative mb-5 flex items-start justify-between">
+                    <div class="w-14 h-14 rounded-xl bg-white border border-slate-200 text-accent-600 shadow-sm icc text-3xl group-hover:scale-110 group-hover:text-accent-700 all300">
+                        <Icon
+                            name={servicio.icon}
+                            class="text-primary text-16"
+                        />
+                    </div>
+                </div>
+
+                <div class="relative flex-1 flex flex-col">
+                    <h3 class="text-xl font-bold text-accent-600 mb-3 group-hover:text-accent-700 all300 leading-tight">
+                        {servicio.title}
+                    </h3>
+
+                    <div class="text-slate-600 text-sm leading-relaxed space-y-2 flex-1">
+                        {servicio.description.map((parrafo) => (
+                            <p>{parrafo}</p>
+                        ))}
+                    </div>
+                </div>
+            </article>
+        ))
+    }
+</div>

@@ -1,0 +1,42 @@
+---
+import { libros } from "@lib/site";
+
+const info = libros[0];
+---
+
+<section id="libros" class="bg-ferti-100">
+    <div class="container grid text-center">
+        <h2 class="text-fs-3xl pb-16">Libros y Publicaciones</h2>
+        <div
+            class="grid md:grid-cols-2 lg:grid-cols-4 px-20 gap-16 lg:w-80% mx-auto"
+        >
+            {
+                info.books.map(({ title, url, image }) => (
+                    <a
+                        class="block"
+                        href={url}
+                        target="_blank"
+                        aria-label={title}
+                    >
+                        <img
+                            class="object-cover w-full h-auto aspect-4/6 shadow-zinc-400 shadow-md mb-4 all300 hover:scale-105 "
+                            src={image}
+                            alt={title}
+                            width="20"
+                        />
+                        <span class="inline">
+                            {" "}
+                            {title} <span />
+                        </span>
+                    </a>
+                ))
+            }
+        </div>
+    </div>
+</section>
+
+<style>
+    .servicios li {
+        @apply bg-zinc-50 p-1 h-36 flex flex-col icc gap-2 text-center;
+    }
+</style>

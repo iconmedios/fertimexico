@@ -1,0 +1,98 @@
+---
+import Link from '../base/LinkFooter.astro';
+import { config, menu } from "@lib/site.ts";
+// 2. Desestructura el array de contacto para usarlo
+const { contact } = config;
+const { site } = config;
+
+import ContactIcons from "@components/ContactIcons.astro";
+import WhatsappChat from "@components/WhatsappChat.astro";
+import IcOutlineEmail from "@components/icons/IcOutlineEmail.astro";
+import IcOutlineWhatsapp from "@components/icons/IcOutlineWhatsapp.astro";
+import IcOutlinePhone from '@components/icons/IcOutlinePhone.astro';
+
+---
+
+<!-- <section class="text-center bg-zinc-200">
+<div class="container">
+  <h3 class="mb-16 fs-md">Servicios de Laboratorio</h3>
+ <SwiperClients />
+</div>
+</section> -->
+
+  
+<div class="bg-brand-600 text-center py-6 text-white/50">
+    <h4 class=" uppercase px-8  ">{site.slogan } </h4>
+</div>
+<footer id="contacto" class=" bg-brand overflow-hidden text-accent-100">
+
+    <!-- <VideoFull /> -->
+
+
+    <div class="container grid md:grid-cols-2 lg:grid-cols-4 gap-4 py-sp-5xl font-normal ">
+         <div>
+          <h5 class="pb-8 flex ic gap-1"> <IcOutlineEmail class="text-6" /> Contacto</h5>
+            
+                <ul>
+                    { menu.map( ({text, slug })=> (
+                        <li><Link href={slug}>{text}</Link></li>
+                    ))}
+                </ul>
+                <ContactIcons class="flex mt-8 gap-2 text-6" aria-label="contacto" />
+              
+              
+            </div>
+            <div class="panel-footer lg:col-span-2 ">
+               
+                <div class="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-2 gap-8">
+      {
+        contact.map(({title, address, phones, wa}) => (
+          <div class="space-y-2 font-normal ">
+            <h4 class="mb-4">{title}</h4>
+             {address && <p class=" mb-4">{address}</p> }
+             {wa && 
+            <a class="flex ic py-4" href={`https://wa.me/521${wa.replace(/\s/g, '')}`} title={title} target="_blank" >
+                <span class=" mr-2"><IcOutlineWhatsapp /></span> {wa}  </a>}
+           
+            {phones && // si phones existe
+            <ul class=" space-y-1">
+             
+              {phones.map((phone) => (
+                <li>
+                  <a href={`tel:${phone.replace(/\s/g, '')}`} class="inline-flex items-center">
+                    <span class="mr-2 text-white/80"> <IcOutlinePhone /> </span>
+                    {phone}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            }
+
+          </div>
+        ))
+      }
+    </address>
+            </div>
+            <div class="panel-footer relative grid justify-center ">
+                <img class="w-50 h-auto " src={site.logov2} alt="loglab" width="200" height="auto" >
+                <img class="w-48 h-auto my-12" src="/2008b.svg" alt="desde 2008 lafer" width="100">
+                
+               
+
+             <p>{site.email}</p>
+          
+            </div>
+       
+
+        <!-- <img class="w-full absolute z-3 bottom-0 -mb-2" src={divisortr} alt="separador"> -->
+    </div>
+
+    <div class="bg-brand-600 grid items-center py-8 relative visible:text-white">
+        <p class="text-center px-4 uppercase">
+            <span class="text-brand-100">{site.sitename}</span> ® TODOS LOS DERECHOS RESERVADOS
+        </p>
+    </div>
+    <!-- <div class="puntos"></div> -->
+     <WhatsappChat />
+</footer>
+

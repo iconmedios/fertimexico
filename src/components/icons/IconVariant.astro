@@ -1,0 +1,29 @@
+---
+interface Props {
+  name: string;            // nombre del ícono (ej: "arrow")
+  variant?: string;        // variante (ej: "filled", "outline")
+  class?: string;          // clases extra
+}
+
+const { name, variant = "filled", class: className = "" } = Astro.props;
+
+// Cargamos todos los íconos disponibles
+const icons = await Astro.glob("/public/icons/**/*.svg");
+
+// Buscamos el archivo por nombre y variante
+const key = `/public/icons/${name}/${variant}.svg`;
+const IconSVG = icons.find((i) => i.file === key);
+
+/**
+ 
+<!-- Ícono arrow variante filled Modo de Uso -->
+<Icon name="arrow" variant="filled" class="w-6 h-6 text-blue-500" />
+
+<!-- Ícono arrow variante outline -->
+<Icon name="arrow" variant="outline" class="w-8 h-8 text-red-500" />
+
+ */
+
+
+---
+{IconSVG ? <IconSVG.default class={className} /> : <span class="text-red-500">⚠️ Icono no encontrado</span>}

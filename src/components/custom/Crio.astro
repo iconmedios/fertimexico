@@ -1,0 +1,63 @@
+---
+import Acordeon from "@components/Acordeon.astro";
+import CoverBG from "@components/CoverBG.astro";
+import ImageOp from "@components/ImageOp.astro";
+
+import { almacen } from "@lib/site.ts";
+import Separador from "./Separador.astro";
+
+const data = almacen[0];
+const m = data.image;
+
+const title = data.title,
+    subtitle = data.subtitle,
+    topline = data.topline,
+    preguntas = data.preguntas;
+
+const description = data.description[0];
+const tx1 = data.description[2];
+// const description = Array.isArray(banco[0].description)
+//   ? banco[0].description.join(', ')
+//   : banco[0].description;
+const seo = {
+    title: title,
+    description: description,
+};
+---
+
+<Separador
+    class="h-28 w-28"
+    iconurl="/fertimex/elements/crio-ferti.svg"
+    title={data.title}
+    subtitle={data.subtitle}
+/>
+
+<section>
+    <div class="container grid lg:grid-cols-2 gap-8 items-center">
+        <div>
+            <ImageOp
+                maxImage="/fertimex/elements/crio.webp"
+                minImage="/fertimex/elements/crio-min.webp"
+                alt={data.subtitle}
+                class="aspect-6/4"
+            />
+        </div>
+        <div class="grid gap-6 items-start">
+            <p>{description}</p>
+            <p>{data.description[1]}</p>
+
+            <div class="pt-8">
+                <a
+                    class="py-4 px-6 bg-brand hover:bg-brand-600 text-white rounded-full"
+                    href="#contacto">CONTACTO</a
+                >
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .servicios li {
+        @apply bg-zinc-50 p-1 h-36 flex flex-col icc gap-2 text-center;
+    }
+</style>

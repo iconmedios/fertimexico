@@ -1,0 +1,113 @@
+---
+// src/components/theme/MobileNavAnime.astro
+import MainMenu from '@components/theme/Menu.astro';
+import { config, lab } from '@lib/site';
+import { Image } from 'astro:assets';
+
+const { site } = config;
+const servicios = lab;
+---
+
+<button id="button-open-anime" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-mobile-anime">☰</button>
+
+<nav id="nav-mobile-anime" class="navleft" transition:persist>
+    <div class="p-6 grid justify-between gap-4">
+        <Image class="w-30 h-auto" src={site.logov2} alt="loglab" width={200} height={50} />
+        
+        <button id="button-close-anime" class="absolute top-4 right-4 text-white text-2xl" aria-label="Cerrar menú">&times;</button>
+
+        <MainMenu class="mobile-menu mt-4" />
+
+        <ul class="py-8">
+            {servicios.map(({ title, slug }) => (
+                <li><a class="uppercase text-3" href={slug}>{title}</a></li>
+            ))}
+        </ul>
+
+        <a class="block pt-6 right-4" href="/">AVISO DE PRIVACIDAD</a>
+    </div>
+</nav>
+
+<style>
+    /* Se eliminan las clases .visible y las transiciones CSS. AnimeJS lo controla todo. */
+    #nav-mobile-anime {
+        @apply fixed top-0 left-0 h-screen w-80% md:w-50vw;
+        @apply bg-brand text-white/80 z-100 grid ic overflow-hidden lg:hidden;
+        /* La posición inicial la define el script para evitar flashes */
+        visibility: hidden;
+    }
+
+    #button-open-anime { 
+        @apply lg:hidden text-white h-16 px-4 flex items-center text-2xl;
+        @apply absolute top-0 right-0 z-20;
+    }
+
+    .mobile-menu a { @apply text-soft-10 hover:opacity-8; }
+    .mobile-menu a.active { @apply text-lg text-accent !important; }
+    .mobile-logo img { @apply w-12; }
+</style>
+
+
+<script>
+    import { animate, createSpring } from "animejs";
+
+    function initMobileNav() {
+        const openButton = document.getElementById("button-open-anime") as HTMLButtonElement;
+        const closeButton = document.getElementById("button-close-anime") as HTMLButtonElement;
+        const navMobile = document.getElementById("nav-mobile-anime") as HTMLElement;
+
+        if (!openButton || !closeButton || !navMobile) return;
+        if (openButton.dataset.initialized) return;
+
+        // Set initial state
+        navMobile.style.transform = 'translateX(-100%)';
+        navMobile.style.visibility = 'hidden';
+
+        const menuAnimation = animate(navMobile, {
+            translateX: ['-100%', '0%'],
+            ease: createSpring({ stiffness: 220, damping: 25 }),
+            autoplay: false,
+            begin: () => {
+                // Type guard for direction
+                const direction = (menuAnimation as any).direction;
+                if (direction === 'normal') {
+                    navMobile.style.visibility = 'visible';
+                }
+            },
+            complete: () => {
+                // Type guard for direction
+                const direction = (menuAnimation as any).direction;
+                if (direction === 'reverse') {
+                    navMobile.style.visibility = 'hidden';
+                }
+            }
+        });
+
+        const openMenu = () => {
+            openButton.setAttribute("aria-expanded", "true");
+            (menuAnimation as any).direction = 'normal';
+            menuAnimation.play();
+        };
+
+        const closeMenu = () => {
+            openButton.setAttribute("aria-expanded", "false");
+            (menuAnimation as any).direction = 'reverse';
+            menuAnimation.play();
+        };
+
+        openButton.addEventListener("click", openMenu);
+        closeButton.addEventListener("click", closeMenu);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && openButton.getAttribute('aria-expanded') === 'true') {
+                closeMenu();
+            }
+        });
+
+        openButton.dataset.initialized = 'true';
+    }
+
+    window.addEventListener("load", initMobileNav);
+    document.addEventListener("astro:after-swap", initMobileNav);
+</script>
+

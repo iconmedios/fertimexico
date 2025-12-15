@@ -1,0 +1,84 @@
+---
+// Importa el objeto de imágenes. Asegúrate de que la ruta sea correcta.
+import { imagesList, demoImagesList } from "@lib/imagesList";
+
+// --- EJEMPLO PARA OBTENER UNA VARIABLE ---
+// Para obtener una URL de un tamaño específico, simplemente navega en el objeto:
+const portadaLg = imagesList.lafer_001.lg.url;
+const iconoMd = imagesList.lafer_006.md.url;
+// Puedes usar estas variables en cualquier parte de tu plantilla.
+---
+
+<div class="p-8">
+  <h1 class="text-4xl font-bold mb-8">Galería de Imágenes</h1>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-8">
+    {Object.entries(imagesList).map(([imageName, imageData]) => (
+      <div class="bg-gray-100 p-6 rounded-lg shadow-sm">
+        <h2 class="text-2xl font-semibold mb-4 text-center">{imageName}</h2>
+        
+        <img
+          src={imageData.md.url}
+          alt={`Visualización de ${imageName}`}
+          width={imageData.md.width}
+          height={imageData.md.height}
+          class="w-full h-auto rounded-lg mb-4"
+        />
+
+        <hr class="border-gray-300 my-4" />
+
+        <h3 class="text-lg font-bold mb-2">Rutas disponibles:</h3>
+        <ul class="space-y-4">
+          {Object.entries(imageData).map(([size, sizeData]) => (
+            <li class="p-3 bg-gray-200 rounded-md">
+              <p class="text-sm font-bold text-gray-700">{size.toUpperCase()}</p>
+              <code class="block text-xs font-mono break-all text-gray-600 mt-1">
+                {sizeData.url}
+              </code>
+              <p class="text-xs text-gray-500 mt-1">
+                {sizeData.width}x{sizeData.height} | {sizeData.weight}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</div>
+
+<div class="p-8">
+  <h1 class="text-4xl font-bold mb-8">Galería de Imágenes Demo</h1>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-8">
+    {Object.entries(demoImagesList).map(([imageName, imageData]) => (
+      <div class="bg-gray-100 p-6 rounded-lg shadow-sm">
+        <h2 class="text-2xl font-semibold mb-4 text-center">{imageName}</h2>
+        
+        <img
+          src={imageData.md.url}
+          alt={`Visualización de ${imageName}`}
+          width={imageData.md.width}
+          height={imageData.md.height}
+          class="w-full h-auto rounded-lg mb-4"
+        />
+
+        <hr class="border-gray-300 my-4" />
+
+        <h3 class="text-lg font-bold mb-2">Rutas disponibles:</h3>
+        <ul class="space-y-4">
+          {Object.entries(imageData).map(([size, sizeData]) => (
+            <li class="p-3 bg-gray-200 rounded-md">
+              <p class="text-sm font-bold text-gray-700">{size.toUpperCase()}</p>
+              <code class="block text-xs font-mono break-all text-gray-600 mt-1">
+                {sizeData.url}
+              </code>
+              <p class="text-xs text-gray-500 mt-1">
+                {sizeData.width}x{sizeData.height} | {sizeData.weight}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</div>

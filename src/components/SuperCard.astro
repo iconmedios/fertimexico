@@ -1,0 +1,45 @@
+---
+export interface Props {
+  topline?: string;
+  title: string;
+  subtitle?: string;
+  tagline?: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  variant?: "banner" | "card" | "carousel" | "service";
+  theme?: "light" | "dark" | "gradient";
+  classcard?: string;
+  icon?: string;
+  cta?: {
+    label: string;
+    url: string;
+    target?: "_blank" | "_self";
+  };
+}
+
+const { topline, title, subtitle, tagline, description, image, imageAlt, variant = "card", theme = "light", classcard, cta } = Astro.props;
+---
+
+
+
+<div class={`superCard-${theme}-${variant} ${classcard || ""}`}>
+  {image && (
+    <img src={image} alt={imageAlt || title} class="w-full h-auto rounded-lg" />
+  )}
+
+  <div class="mt-4">
+    {topline && <p class="text-sm text-gray-500">{topline}</p>}
+    <h3 class="text-xl font-bold">{title}</h3>
+    {subtitle && <h4 class="text-md text-gray-700">{subtitle}</h4>}
+    {tagline && <h4 class="text-md text-gray-700">{tagline}</h4>}
+    {description && <p class="mt-2 text-sm">{description}</p>}
+    {cta && (
+      <a href={cta.url} target={cta.target || "_self"} class="btn-primary mt-4 inline-block">
+        {cta.label}
+      </a>
+    )}
+  </div>
+
+  <slot />
+</div>

@@ -1,0 +1,26 @@
+---
+export interface Props {
+	opacity?: string;
+	bgimg?:string
+    minimg?:string
+    altimg?:string
+    classCover ?:string;
+    classImage?:string
+    
+}
+const { bgimg="/demo/demo_001_lg.jpg", minimg="/demo/demo_002_md.jpg", classCover, classImage, altimg } = Astro.props as Props;
+---
+
+<div class:list={["z-1 absolute top-0 left-0 w-full h-full ", classCover]}></div>
+
+
+<picture>
+  
+  <source srcset={minimg} media="(max-width: 900px)">
+  <source srcset={bgimg} media="(min-width: 901px)">
+  <img 
+    src={bgimg} 
+    alt={altimg ?? "imagen de fondo"}
+    class:list={["absolute z-0  object-cover object-top top-0 left-0 h-full w-full ", classImage]} 
+    loading="lazy" decoding="async">
+</picture>

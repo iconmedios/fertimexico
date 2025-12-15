@@ -1,0 +1,79 @@
+<script>
+    import Swiper from 'swiper';
+    import 'swiper/css';
+    import 'swiper/css/navigation';
+    import 'swiper/css/pagination';
+  
+    // import Swiper and modules styles
+    const swiper = new Swiper('.swiper', {
+      // Optional parameters
+      //direction: 'vertical',
+      loop: true,
+      autoplay: {
+
+        delay: 2500,
+        disableOnInteraction: false,
+      },
+    
+      // If we need pagination
+      pagination: {
+        el: '.swiper-pagination',
+      },
+      slidesPerView: 4,
+      spaceBetween: 10,
+    
+      // Navigation arrows
+      navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',
+      },
+    
+      // And if we need scrollbar
+      scrollbar: {
+        el: '.swiper-scrollbar',
+      },
+    });
+    
+    
+    </script>
+
+<section class="bg-zinc-900"> 
+    <!-- Slider main container -->
+    <div class="swiper mySwiper">
+        <div class="swiper-wrapper bg-black">
+          <div class="swiper-slide bg-zinc-500  "><img src="https://picsum.photos/1600/900?random=1?.webp" alt="" loading="lazy" ><span>Slide 1</span></div>
+          <div class="swiper-slide bg-zinc-400  "><img src="https://picsum.photos/1600/900?random=3?.webp" alt="" loading="lazy" ><span>Slide 2</span></div>
+          <div class="swiper-slide bg-zinc-500  "><img src="https://picsum.photos/1600/900?random=5?.webp" alt="" loading="lazy" ><span>Slide 4</span></div>
+          <div class="swiper-slide bg-zinc-400  "><img src="https://picsum.photos/1600/900?random=6?.webp" alt="" loading="lazy" ><span>Slide 5</span></div>
+          <div class="swiper-slide bg-zinc-500  "><img src="https://picsum.photos/1600/900?random=7?.webp" alt="" loading="lazy" ><span>Slide 6</span></div>
+          <div class="swiper-slide bg-zinc-600  "><img src="https://picsum.photos/1600/900?random=8?.webp" alt="" loading="lazy" ><span>Slide 7</span></div>
+          <div class="swiper-slide bg-zinc-900  "><img src="https://picsum.photos/1600/900?random=9?.webp" alt="" loading="lazy" ><span>Slide 8</span></div>
+          <div class="swiper-slide bg-zinc-800  "><img src="https://picsum.photos/1600/900?random=8?.webp" alt="" loading="lazy" ><span>Slide 9</span></div>
+        </div>
+    <div class="swiper-pagination"></div>
+
+        <!-- If we need navigation buttons -->
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+      
+        <!-- If we need scrollbar -->
+        <div class="swiper-scrollbar"></div>
+      </div>
+
+    </section>
+    
+    <style>
+    .swiper {
+      @apply w-full h-80vh p-2 bg-black relative; 
+    }
+    .swiper-slide {
+      @apply flex items-center justify-center text-white text-2xl font-bold bg-black overflow-hidden ;
+     
+    }
+    .swiper-slide span {
+      @apply z-2;
+    }
+    .swiper-slide img {
+      @apply all600 object-cover w-full h-full absolute top-0 left-0 -z-1 hover:scale-110;
+    }
+    </style>

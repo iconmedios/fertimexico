@@ -1,0 +1,115 @@
+---
+import { config, lab } from "@lib/site";
+
+const {site} = config
+
+const servicios = lab[0].servicios
+
+const { classClients, ...props } = Astro.props;
+---
+
+<script>
+  import Swiper from "swiper";
+  import { Autoplay, Navigation, Pagination, Scrollbar } from "swiper/modules";
+
+  import "swiper/css";
+  import "swiper/css/autoplay";
+  import 'swiper/css/navigation';
+  import "swiper/css/pagination";
+  import "swiper/css/scrollbar";
+
+  function initSwiper() {
+    const swiperEl = document.querySelector(".swiper");
+    if (!swiperEl) return; // evita error si no existe en la página
+
+    // destruir instancias previas para evitar duplicados
+    if ((swiperEl as any).swiper) {
+      (swiperEl as any).swiper.destroy(true, true);
+    }
+
+    new Swiper(".swiper", {
+      modules: [Autoplay, Navigation, Pagination, Scrollbar],
+      loop: true,
+
+      autoplay: {
+        delay: 0,
+        disableOnInteraction: false,
+        waitForTransition: false,
+      },
+      speed: 8000,
+      freeMode: {
+        enabled: true,
+        momentum: false,
+      },
+      allowTouchMove: true,
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+      },
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+      },
+      scrollbar: {
+        el: ".swiper-scrollbar",
+      },
+      breakpoints: {
+        // cuando el viewport es >= 320px
+        320: {
+          slidesPerView: 1,
+          spaceBetween: 10,
+        },
+        // cuando el viewport es >= 640px
+        640: {
+          slidesPerView: 2,
+          spaceBetween: 20,
+        },
+        // cuando el viewport es >= 1024px
+        1024: {
+          slidesPerView: 3,
+          spaceBetween: 30,
+        },
+        // cuando el viewport es >= 1280px
+        1280: {
+          slidesPerView: 4,
+          spaceBetween: 40,
+        },
+      },
+    });
+  }
+
+  //  inicializar en carga inicial
+  window.addEventListener("load", initSwiper);
+  //  inicializar en navegación Astro
+  document.addEventListener("astro:after-swap", initSwiper);
+</script>
+
+
+  <!-- Slider main container -->
+  <div class="swiper mySwipe relative" transition:persist>
+    <div class="swiper-wrapper">
+     
+     { servicios.map( ({title, description  })=> (
+          
+             <div class="swiper-slide text-left"><span>{title}</span></div>
+    ))}
+    </div>
+    <!-- <div class="swiper-pagination"></div> -->
+
+    <!-- If we need navigation buttons -->
+    <!-- <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+       -->
+
+    <!-- <div class="swiper-scrollbar"></div> -->
+  </div>
+
+
+<style>
+  .swiper-clients {
+    @apply w-full h-80vh p-2 bg-black relative;
+  }
+  .swiper-slide {
+    @apply grid items-end text-brand overflow-hidden bg-white/10 min-h-60 p-6 bg-white;
+  }
+</style>
