@@ -1,119 +1,142 @@
 ---
 import MainMenu from "@components/theme/Menu.astro";
-import { config, lab } from "@lib/site";
-import { Image } from "astro:assets"; // 1. Importar el componente Image
+import { config } from "@lib/site";
+import { Image } from "astro:assets";
 
 const { site } = config;
-const servicios = lab;
 ---
 
-<!-- 2. Añadir atributos ARIA para accesibilidad -->
 <button
     id="button-open"
+    class="lg:hidden h-16 px-2 pb-1 text-gray-300 text-4xl transition-colors hover:text-white"
     aria-label="Abrir menú"
     aria-expanded="false"
-    aria-controls="nav-mobile">☰</button
+    aria-controls="nav-mobile"
 >
+    ☰
+</button>
 
-<!-- 3. Usar la etiqueta <nav> para semántica y añadir un botón de cierre -->
-<nav id="nav-mobile" class="navleft" transition:persist>
-    <div class="p-6 grid justify-between gap-4">
-        <!-- 4. Usar el componente <Image> de Astro para optimización -->
-        <img
-            class="w-40 h-auto p-2"
+<nav id="nav-mobile" class="navleft">
+    <div
+        class="h-full grid content-start justify-between gap-4 p-6 overflow-y-auto relative"
+    >
+        <Image
+            class="h-auto w-40 p-2"
             src={site.logov1}
-            alt="loglab"
-            width="200"
-            height="200"
+            alt="Logo"
+            width={200}
+            height={200}
         />
 
         <button
             id="button-close"
-            class="absolute top-4 right-4 text-white text-2xl"
-            aria-label="Cerrar menú">&times;</button
+            class="absolute right-4 top-4 text-3xl text-white transition-colors hover:text-accent"
+            aria-label="Cerrar menú"
         >
+            &times;
+        </button>
 
-        <MainMenu class="mobile-menu mt-4" />
+        <MainMenu class="mobile-menu mt-4 flex flex-col gap-4" />
     </div>
+</nav>
 
-    <style>
-        #nav-mobile {
-            @apply fixed h-screen all400 bg-primary-500 text-white/80 z-10 grid ic overflow-hidden lg:hidden;
-        }
+<style>
+    /* Estilos base del nav */
+    #nav-mobile {
+        @apply fixed z-50 grid bg-primary-500 text-white/80 transition-all duration-400 ease-in-out lg:hidden;
+    }
 
-        /* RIGHT LEFT */
-        #nav-mobile.navrl {
-            @apply top-0 -right-80% w-80% md:-right-60% md:w-50vw;
-        }
-        #nav-mobile.navrl.visible {
-            @apply top-0 right-0;
-        }
-        /* TOP BOTTOM */
-        #nav-mobile.navtopb {
-            @apply left-0 -top-full w-full;
-        }
-        #nav-mobile.navtopb.visible {
-            @apply left-0 top-0;
-        }
-        /* LEFT RIGHT */
-        #nav-mobile.navleft {
-            @apply top-0 -left-80% w-80% md:-left-60% md:w-50vw;
-        }
-        #nav-mobile.navleft.visible {
-            @apply top-0 left-0;
-        }
+    /* LEFT RIGHT (Default) - Hidden state */
+    #nav-mobile.navleft {
+        @apply top-0 -left-[80%] w-[80%] h-screen md:-left-[60%] md:w-[60vw];
+    }
 
-        #button-open {
-            @apply lg:hidden text-gray-300 h-16 px-2 text-soft-10 text-10 pb-1;
-        }
+    /* Visible state */
+    #nav-mobile.visible {
+        @apply left-0 shadow-2xl;
+    }
 
-        .mobile-menu a {
-            @apply text-white hover:text-accent;
-        }
-        .mobile-menu a:hover {
-            @applyopacity-8;
-        }
-        .mobile-menu a.active {
-            @apply text-lg text-accent;
-        }
-        .mobile-logo img {
-            @apply w-12;
-        }
-    </style>
+    /* Opcional: Estilos para otras animaciones si se usan en el futuro (navrl, navtopb) se pueden añadir aquí */
 
-    <script>
-        const openButton = document.getElementById(
-            "button-open",
-        ) as HTMLButtonElement;
-        const closeButton = document.getElementById(
-            "button-close",
-        ) as HTMLButtonElement;
-        const navMobile = document.getElementById("nav-mobile") as HTMLElement;
+    :global(.mobile-menu a) {
+        @apply text-white transition-opacity hover:text-accent hover:opacity-80;
+    }
+    :global(.mobile-menu a.active) {
+        @apply text-accent font-medium;
+    }
+</style>
 
-        function toggleMenu(visible: boolean) {
-            navMobile.classList.toggle("visible", visible);
-            openButton.setAttribute("aria-expanded", visible.toString());
-        }
+<script>
+    // Función de inicialización que se ejecutará en cada navegación
+    function initMobileMenu() {
+        const openButton = document.getElementById("button-open");
+        const navMobile = document.getElementById("nav-mobile");
+        const closeButton = document.getElementById("button-close");
 
-        openButton.addEventListener("click", () => toggleMenu(true));
-        closeButton.addEventListener("click", () => toggleMenu(false));
-        navMobile.addEventListener("click", () => toggleMenu(false));
+        // Si no existen los elementos (ej. en desktop), salimos
+        if (!openButton || !navMobile || !closeButton) return;
 
-        // Opcional: cerrar el menú si se hace clic fuera de él
-        document.addEventListener("click", (event) => {
+        const toggleMenu = (show: boolean) => {
+            navMobile.classList.toggle("visible", show);
+            openButton.setAttribute("aria-expanded", show.toString());
+            // Bloqueamos el scroll solo si el menú está abierto
+            document.body.style.overflow = show ? "hidden" : "";
+        };
+
+        // 1. Botón Hamburguesa: Toggle (Abrir/Cerrar)
+        const handleOpenClick = (e: Event) => {
+            e.stopPropagation();
+            const isVisible = navMobile.classList.contains("visible");
+            toggleMenu(!isVisible);
+        };
+        openButton.addEventListener("click", handleOpenClick);
+
+        // 2. Botón Cerrar (X)
+        const handleCloseClick = (e: Event) => {
+            e.stopPropagation();
+            toggleMenu(false);
+        };
+        closeButton.addEventListener("click", handleCloseClick);
+
+        // 3. Click fuera del menú para cerrar
+        const handleClickOutside = (event: MouseEvent) => {
+            const target = event.target as Node;
+            const isVisible = navMobile.classList.contains("visible");
+
+            // Si está visible y el click NO es en el nav NI en el botón de abrir
             if (
-                !navMobile.contains(event.target as Node) &&
-                !openButton.contains(event.target as Node)
+                isVisible &&
+                !navMobile.contains(target) &&
+                !openButton.contains(target)
             ) {
                 toggleMenu(false);
             }
-        });
+        };
+        document.addEventListener("click", handleClickOutside);
 
-        // Cerrar con la tecla Escape
-        document.addEventListener("keydown", (e) => {
+        // 4. Tecla Escape
+        const handleEscape = (e: KeyboardEvent) => {
             if (e.key === "Escape" && navMobile.classList.contains("visible")) {
                 toggleMenu(false);
             }
-        });
-    </script>
-</nav>
+        };
+        document.addEventListener("keydown", handleEscape);
+
+        // Limpieza de eventos al salir de la página (para View Transitions)
+        document.addEventListener(
+            "astro:before-swap",
+            () => {
+                openButton.removeEventListener("click", handleOpenClick);
+                closeButton.removeEventListener("click", handleCloseClick);
+                document.removeEventListener("click", handleClickOutside);
+                document.removeEventListener("keydown", handleEscape);
+                // Asegurar que el scroll se desbloquea al navegar
+                document.body.style.overflow = "";
+            },
+            { once: true },
+        );
+    }
+
+    // Inicializar en la carga inicial y tras navegaciones de Astro
+    document.addEventListener("astro:page-load", initMobileMenu);
+</script>

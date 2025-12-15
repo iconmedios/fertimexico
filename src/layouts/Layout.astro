@@ -14,6 +14,7 @@ const { seo, class: className, ...props } = Astro.props;
 
 import "@lib/css/vars.css";
 import "@lib/css/global.css";
+import { ClientRouter } from "astro:transitions";
 ---
 
 <!doctype html>
@@ -21,9 +22,9 @@ import "@lib/css/global.css";
     <head>
         <Head />
         <SeoHead {...seo} />
-
         <!-- Google tag (gtag.js) -->
         <!-- Google Tag Manager -->
+        <ClientRouter />
     </head>
 
     <body class:list={["visible", className]} {...props}>
