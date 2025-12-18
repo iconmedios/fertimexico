@@ -227,9 +227,6 @@ export default defineConfig({
         }
         return styles
       }],
-    
-    
-  
   ],
  transformers: [transformerDirectives(
       { applyVariable: ['--at-apply', '--uno-apply', '--uno'],}

@@ -3,12 +3,14 @@ const { iconurl, title, subtitle, class: ImgClass = "w-28 h-28" } = Astro.props;
 ---
 
 <section class="bg-primary-500 text-white">
-    <div class="container flex justify-start gap-8 relative z-3">
+    <div
+        class="container grid lg:flex justify-center lg:justify-start gap-8 relative z-3 items-center"
+    >
         <span class="rounded-full border-ferti-500 border-4 p-6">
             <img class={ImgClass} src={iconurl} alt="familias" />
         </span>
 
-        <div>
+        <div class="text-center lg:text-left items-center">
             <h2 class="text-fs-3xl text-ferti">{title}</h2>
             <p class="lg:w-60%">{subtitle}</p>
         </div>

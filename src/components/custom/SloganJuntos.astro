@@ -1,23 +1,14 @@
 ---
 import { config, inicio, banco } from "@lib/site.ts";
+import Separador from "./Separador.astro";
 ---
 
-<section class="bg-primary-500 text-white">
-    <div class="container grid lg:flex gap-4 relative z-3">
-        <div class="inline-flex rounded-full border-ferti-500 border-4 p-4">
-            <img
-                class="w-30"
-                src="/fertimex/elements/hands-ferti.svg"
-                alt="familias"
-            />
-        </div>
+<Separador
+    title={banco.title}
+    subtitle={banco.description[0]}
+    iconurl="/fertimex/elements/hands-ferti.svg"
+/>
 
-        <div>
-            <h2 class="text-fs-3xl text-ferti">{banco.topline}</h2>
-            <p class="lg:w-60%">{banco.description[0]}</p>
-        </div>
-    </div>
-</section>
 <section>
     <div class="container grid lg:grid-cols-2 gap-8">
         <div>
